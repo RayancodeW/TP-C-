@@ -150,7 +150,7 @@ public class Personnage
 
     public void Attaquer(Personnage cible)
     {
-        
+        cible.RecevoirDegats(Force);
     }
 
     public void RecevoirDegats(int degats)
@@ -183,7 +183,12 @@ public class Personnage
 
     public void Soigner(int montant)
     {
-        
+        PointsVie += montant;
+
+        if (PointsVie > PointsVieMax)
+        {
+            PointsVie = PointsVieMax;
+        }
     }
 
     public bool EstVivant()
@@ -201,7 +206,21 @@ public class Personnage
         Console.WriteLine("~~~~~~~~Statut~~~~~~~~");
         Console.WriteLine($"-Nom : {Nom}");
         Console.WriteLine($"-PV : {PointsVie}");
-        Console.WriteLine($"-Stats : ");
+        Console.WriteLine($"-Stats : {Inv.CalculerValeurTotale()}");
     }
 
+}
+
+public class Combat
+{
+    Personnage Heros;
+    Personnage Monstre;
+
+    public Combat(Personnage heros, Personnage monstre)
+    {
+        Heros = heros;
+        Monstre = monstre;
+    }
+
+    
 }
